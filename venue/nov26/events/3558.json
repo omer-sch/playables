@@ -1,0 +1,6 @@
+{"name": "Venue_Nov26_P_Event_LiveEvent003558",
+ "intro": {"line": "This little guy needs a festive Christmas corner!", "avatar": false},
+ "introMs": 3200, "handEarly": 3000,
+ "rating": {"lines": ["Design your perfect", "Christmas Venue"], "score": "???", "cta": "Download", "noHand": true,
+            "theme": "re-xmas", "bubble": {"big": "Ho Ho Ho"}, "sound": "hoho", "soundAt": 1300},
+ "audio": {"music": "/home/claude/kits/audio/xmas.mp3", "hoho": "/home/claude/kits/audio/hoho_s.mp3"}}

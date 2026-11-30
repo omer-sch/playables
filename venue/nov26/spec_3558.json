@@ -1,0 +1,3 @@
+{"order": ["Dog3","ChristmasTree","Paint","Wood","Cotton","Linen","Rug","Centerpiece"],
+ "z": ["Paint","Wood","Centerpiece","ChristmasTree","Rug","Cotton","Linen","Dog3"],
+ "labels": {"Dog3":"Dog","ChristmasTree":"Christmas Tree","Paint":"Paint","Wood":"Wood","Cotton":"Cotton","Linen":"Linen","Rug":"Rug","Centerpiece":"Centerpiece"}}
