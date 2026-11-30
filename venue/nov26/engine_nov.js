@@ -729,6 +729,7 @@
       var free = H - lw * 0.42 - fs * 2.6 - fs * 3.1 - 120;
       c = Math.max(160, Math.min(W * 0.80, free, 600));
     }
+    if (C.rating && C.rating.cScale) c *= C.rating.cScale;
     rateEl.style.setProperty('--c', Math.round(c) + 'px');
     rateEl.style.setProperty('--fs', fs.toFixed(1) + 'px');
     rateEl.style.setProperty('--lw', Math.round(lw) + 'px');

@@ -1,0 +1,26 @@
+{
+ "name": "Venue_Nov26_P_Event_LiveEvent003402",
+ "intro": {
+  "line": "Go bold. Make the space completely yours",
+  "avatar": true
+ },
+ "introMs": 3600,
+ "handEarly": 3800,
+ "rating": {
+  "lines": [
+   "Great Job!",
+   "Time to see your score!"
+  ],
+  "score": "???",
+  "cta": "Download",
+  "noHand": true,
+  "theme": "re-avatar",
+  "avatar": true,
+  "cScale": 0.84
+ },
+ "ui": {
+  "avatar": "/home/claude/kits/av/a2_intro.webp",
+  "avatarEnd": "/home/claude/kits/av/a2_end.webp"
+ },
+ "out": "orange-oasis-3402.html"
+}

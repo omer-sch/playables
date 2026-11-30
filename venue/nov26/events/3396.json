@@ -1,0 +1,26 @@
+{
+ "name": "Venue_Nov26_P_Event_LiveEvent003396",
+ "intro": {
+  "line": "Turn this breakfast nook into the perfect morning spot",
+  "avatar": true
+ },
+ "introMs": 3600,
+ "handEarly": 3800,
+ "rating": {
+  "lines": [
+   "Great Job!",
+   "Time to see your score!"
+  ],
+  "score": "???",
+  "cta": "Download",
+  "noHand": true,
+  "theme": "re-avatar",
+  "avatar": true,
+  "cScale": 0.84
+ },
+ "ui": {
+  "avatar": "/home/claude/kits/av/a1_intro.webp",
+  "avatarEnd": "/home/claude/kits/av/a1_end.webp"
+ },
+ "out": "morning-glow-3396.html"
+}

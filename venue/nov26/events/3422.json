@@ -1,0 +1,26 @@
+{
+ "name": "Venue_Nov26_P_Event_LiveEvent003422",
+ "intro": {
+  "line": "Make this bold lounge feel cozy and inviting",
+  "avatar": true
+ },
+ "introMs": 3600,
+ "handEarly": 3800,
+ "rating": {
+  "lines": [
+   "Great Job!",
+   "Time to see your score!"
+  ],
+  "score": "???",
+  "cta": "Download",
+  "noHand": true,
+  "theme": "re-avatar",
+  "avatar": true,
+  "cScale": 0.84
+ },
+ "ui": {
+  "avatar": "/home/claude/kits/av/a0_intro.webp",
+  "avatarEnd": "/home/claude/kits/av/a0_end.webp"
+ },
+ "out": "soulful-expressions-3422.html"
+}

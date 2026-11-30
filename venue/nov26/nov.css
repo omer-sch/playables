@@ -27,7 +27,7 @@
 .re-avatar .re-l0 { font-size: 1.3em; }
 .re-avatar .re-l1 { font-size: .66em; margin-top: .2em; }
 /* the avatar leaning over the top right of the framed design */
-.re-av { position: absolute; right: -16%; top: -34%; width: 66%; height: auto; z-index: 3; pointer-events: none; opacity: 0;
+.re-av { position: absolute; right: -14%; top: -33%; width: 60%; height: auto; z-index: 3; pointer-events: none; opacity: 0;
   transform: translateY(10%); transition: opacity .5s ease .6s, transform .6s cubic-bezier(.2, 1.2, .4, 1) .6s; filter: drop-shadow(0 6px 16px rgba(40, 20, 15, .3)); }
 .rate-end.on .re-av { opacity: 1; transform: rotate(2.5deg); }
 
@@ -44,3 +44,7 @@
 .rate-end.on .re-bubble { opacity: 1; transform: rotate(4deg); }
 .re-b-big { color: #c3242c; font-weight: 900; font-size: 1.6em; line-height: 1.05; }
 .re-b-text { color: #3d2b2b; font-weight: 700; line-height: 1.2; margin-top: .2em; }
+/* room for the avatar above the frame: the card sits lower; portrait phones drop the logo (the CTA carries VENUE) */
+.re-avatar .re-card { margin-top: calc(var(--c) * .28); }
+.rate-end.re-land.re-avatar .re-card { margin-top: calc(var(--c) * .30); }
+.re-avatar:not(.re-land) .re-logo { display: none; }

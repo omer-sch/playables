@@ -66,5 +66,7 @@ rep("    el('div', 're-title', side).textContent = R.title || \"Find out your de
 rep("    setTimeout(function () { ecHand(cta.querySelector('.cta-image'), rateEl); }, 1900);",
     "    if (!R.noHand) setTimeout(function () { ecHand(cta.querySelector('.cta-image'), rateEl); }, 1900);\n"
     "    if (R.sound) setTimeout(function () { play(R.sound); }, R.soundAt || 1000);")
+rep("    rateEl.style.setProperty('--c', Math.round(c) + 'px');",
+    "    if (C.rating && C.rating.cScale) c *= C.rating.cScale;\n    rateEl.style.setProperty('--c', Math.round(c) + 'px');")
 open(dst, 'w', encoding='utf-8').write(s)
 print('ok', len(s))

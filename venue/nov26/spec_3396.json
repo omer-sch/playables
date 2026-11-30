@@ -1,0 +1,3 @@
+{"order": ["Wall","Sofa","Fabric","Wood","Ceramic","Snack","Centerpiece","PendantLight"],
+ "z": ["Wall","PendantLight","Sofa","Fabric","Wood","Ceramic","Snack","Centerpiece"],
+ "labels": {"Wall":"Wall","Sofa":"Sofa","Fabric":"Fabric","Wood":"Wood","Ceramic":"Ceramic","Snack":"Snack","Centerpiece":"Centerpiece","PendantLight":"Pendant Light"}}

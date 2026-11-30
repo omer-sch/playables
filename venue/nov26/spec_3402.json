@@ -1,0 +1,3 @@
+{"order": ["wall3","wall2","wall1","LoungeChair","Rug","PendantLight","Lantern","CeramicDecor2"],
+ "z": ["wall2","wall1","Rug","PendantLight","CeramicDecor2","Lantern","LoungeChair","wall3"],
+ "labels": {"wall3":"Wall","wall2":"Inner Wall","wall1":"Accent Wall","LoungeChair":"Lounge Chair","Rug":"Rug","PendantLight":"Pendant Light","Lantern":"Lantern","CeramicDecor2":"Ceramic Decor"}}

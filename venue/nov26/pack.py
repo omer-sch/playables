@@ -52,6 +52,7 @@ for sid in spec['order']:
     for p in objs:
         item = re.search(r'_(Item\d+)_Object', p).group(1)
         if item in seen: continue  # never repeat a choice
+        if len(seen) >= spec.get('max', 9): break  # 9 options per pick, like the game (Limor, Nov26)
         seen.add(item)
         k = f'{sid}_{item}'
         A['items'][k], A['boxes'][k] = crop(load2048(p), LS, Q_ITEM)

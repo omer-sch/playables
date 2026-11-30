@@ -1,0 +1,3 @@
+{"order": ["wallpaper","wood","floor","Pouf","Centerpiece","Candle","PendantLight"],
+ "z": ["wallpaper","floor","wood","PendantLight","Centerpiece","Candle","Pouf"],
+ "labels": {"wallpaper":"Wallpaper","wood":"Wood","floor":"Floor","Pouf":"Pouf","Centerpiece":"Centerpiece","Candle":"Candle","PendantLight":"Pendant Light"}}
