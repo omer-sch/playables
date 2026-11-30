@@ -1,0 +1,3 @@
+{"order": ["PaintWall","Wood","LinenMattress","LinenCushion","CottonBlanket","DecorTable02","Candle3"],
+ "z": ["PaintWall","Wood","Candle3","LinenMattress","LinenCushion","DecorTable02","CottonBlanket"],
+ "labels": {"PaintWall":"Paint","Wood":"Wood","LinenMattress":"Linen Mattress","LinenCushion":"Linen Cushion","CottonBlanket":"Cotton Blanket","DecorTable02":"Decor","Candle3":"Candle"}}
