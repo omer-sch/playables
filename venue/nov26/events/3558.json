@@ -27,7 +27,11 @@
  },
  "audio": {
   "music": "/home/claude/kits/audio/m0.mp3",
-  "hoho": "/home/claude/kits/audio/hoho_3558.mp3"
+  "hoho": "/home/claude/kits/audio/hoho_3558.mp3",
+  "open": "/home/claude/kits/sfx/open.mp3",
+  "tick": "/home/claude/kits/sfx/tick.mp3",
+  "reveal": "/home/claude/kits/sfx/reveal.mp3",
+  "sparkle": "/home/claude/kits/sfx/sparkle_xmas.mp3"
  },
  "introBtn": "Start designing",
  "browse": false,

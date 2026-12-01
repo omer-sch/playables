@@ -30,6 +30,10 @@
  "popCenter": false,
  "endWait": 2600,
  "audio": {
-  "music": "/home/claude/kits/audio/m2.mp3"
+  "music": "/home/claude/kits/audio/m2.mp3",
+  "open": "/home/claude/kits/sfx/open.mp3",
+  "tick": "/home/claude/kits/sfx/tick.mp3",
+  "reveal": "/home/claude/kits/sfx/reveal.mp3",
+  "sparkle": "/home/claude/kits/sfx/sparkle.mp3"
  }
 }

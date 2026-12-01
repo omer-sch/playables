@@ -91,3 +91,15 @@
 .re-xmas.re-has-av:not(.re-land) .re-bubble { top: -33%; max-width: 54%; }
 .re-xmas.re-has-av .re-bubble { min-width: calc(var(--c) * .5); max-width: 58%; }
 .re-xmas.re-has-av:not(.re-land) .re-bubble { min-width: calc(var(--c) * .52); max-width: 60%; }
+/* R3 (Limor 1 Dec): avatar rests ON the frame's top edge, inside the frame width, same tilt as the frame */
+.rate-end.re-has-av .re-av, .rate-end.re-has-av:not(.re-land) .re-av { top: auto; bottom: calc(100% - .6%); right: 5%; width: 56%; }
+.rate-end.re-has-av:not(.re-land) .re-av { width: 52%; right: 5%; }
+.rate-end.on.re-has-av .re-av { transform: none; }
+.rate-end.re-has-av .re-card { margin-top: calc(var(--c) * .46); }
+.rate-end.re-has-av:not(.re-land) .re-card { margin-top: calc(var(--c) * .50); }
+.rate-end.re-land.re-has-av .re-card { margin-top: calc(var(--c) * .46); }
+.re-xmas.re-has-av .re-bubble, .re-xmas.re-has-av:not(.re-land) .re-bubble { top: auto; bottom: calc(100% + 3%); left: 0; }
+.re-xmas.re-has-av:not(.re-land) .re-bubble { min-width: 0; width: 60%; max-width: 60%; left: -2%; }
+.re-xmas.re-has-av:not(.re-land) .re-av { width: 46%; right: 3%; }
+.rate-end.re-xmas.re-has-av:not(.re-land) .re-card { margin-top: calc(var(--c) * .56); }
+.re-xmas.re-has-av:not(.re-land) .re-bubble { font-size: max(10px, calc(var(--c) * .042)); padding: .45em .6em .5em; box-sizing: border-box; }
