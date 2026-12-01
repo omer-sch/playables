@@ -69,19 +69,39 @@ for sid in spec['order']:
 
 # z: back -> front
 for i, sid in enumerate(spec['z']): slots[sid]['z'] = 10 + i
-# hotspot: inside the slot's VISIBLE pixels (not covered by slots in front), farthest from other slots and the frame edge
-for sid in spec['order']:
-    if sid in spec.get('hot', {}): slots[sid]['hot'] = spec['hot'][sid]; continue
-    zi = spec['z'].index(sid)
-    vis = masks[sid].copy()
+# hotspots (30 Nov sweep fix): inside the slot's VISIBLE pixels, at least LO..HI % from the room edges and at least
+# MIN % from every other marker (a marker is ~13.6% of the room on a 375 px landscape phone), deepest point first.
+LO, HI, MIN = 9.0, 91.0, 16.0
+def visible(sid):
+    zi = spec['z'].index(sid); vis = masks[sid].copy()
     for o in spec['z'][zi + 1:]: vis &= ~masks[o]
-    others = np.zeros_like(vis)
-    for o in spec['z']:
-        if o != sid: others |= masks[o]
-    pad = np.pad(vis & ~others if (vis & ~others).sum() > 200 else vis, 1)
-    dt = ndimage.distance_transform_edt(pad)[1:-1, 1:-1]
-    y, x = np.unravel_index(np.argmax(dt), dt.shape)
-    slots[sid]['hot'] = [round((x + .5) / 256 * 100, 1), round((y + .5) / 256 * 100, 1)]
+    return vis if vis.sum() > 60 else masks[sid]
+placed = {}
+for sid in spec['order']:
+    if sid in spec.get('hot', {}):
+        x, y = spec['hot'][sid]; placed[sid] = [min(HI, max(LO, x)), min(HI, max(LO, y))]
+for sid in spec['order']:
+    if sid in placed: continue
+    dt = ndimage.distance_transform_edt(np.pad(visible(sid), 1))[1:-1, 1:-1]
+    best = None
+    for need in (MIN, MIN * .85, MIN * .7):
+        order = np.argsort(dt, axis=None)[::-1]
+        for idx in order[:20000]:
+            y, x = np.unravel_index(idx, dt.shape)
+            if dt[y, x] <= 0: break
+            px, py = (x + .5) / 256 * 100, (y + .5) / 256 * 100
+            if not (LO <= px <= HI and LO <= py <= HI): continue
+            if all(((px - q[0]) ** 2 + (py - q[1]) ** 2) ** .5 >= need for q in placed.values()):
+                best = [round(px, 1), round(py, 1)]; break
+        if best: break
+    if not best: raise SystemExit('no hotspot for ' + sid)
+    placed[sid] = best
+for sid in spec['order']: slots[sid]['hot'] = placed[sid]
+ids = spec['order']
+for i, a in enumerate(ids):
+    for b in ids[i + 1:]:
+        d = ((placed[a][0] - placed[b][0]) ** 2 + (placed[a][1] - placed[b][1]) ** 2) ** .5
+        if d < MIN * .7: print('WARN close', a, b, round(d, 1))
 
 json.dump({'slots': [slots[s] for s in spec['order']], 'assets': A}, open(out_p, 'w'))
 for s in spec['order']: print(s, slots[s]['z'], slots[s]['hot'], len(slots[s]['options']), 'sh' if 'blankSh' in slots[s] else '')

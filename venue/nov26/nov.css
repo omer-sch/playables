@@ -13,11 +13,11 @@
 /* in the band above the room: centred in the band, below the top pill */
 .intro-line.in-band .intro-bubble { top: auto; bottom: calc(100% + (var(--band) - 62px) / 2 - 1.3em); max-width: 90%; font-size: clamp(16px, calc(var(--ss) * .052), 24px); }
 /* avatar: stands in the lower right of the room, bubble above her head with a tail */
-.intro-img { position: absolute; right: 0; bottom: 0; height: 60%; width: auto; display: block; opacity: 0; transform: translateX(35%);
+.intro-img { position: absolute; right: 0; bottom: 0; height: 52%; width: auto; display: block; opacity: 0; transform: translateX(35%);
   transition: opacity .4s ease, transform .55s cubic-bezier(.2, 1.1, .4, 1); filter: drop-shadow(0 6px 18px rgba(40, 20, 15, .3)); }
 .intro-av.on .intro-img { opacity: 1; transform: none; }
 .intro-av.off .intro-img { transform: translateX(35%); }
-.intro-av .intro-bubble { right: 5%; bottom: 58%; max-width: 64%; font-size: clamp(14px, calc(var(--ss) * .042), 34px); transform-origin: 80% 100%; }
+.intro-av .intro-bubble { right: 4%; bottom: 50%; max-width: 64%; font-size: clamp(14px, calc(var(--ss) * .042), 34px); transform-origin: 80% 100%; }
 .intro-av .intro-bubble::after { content: ''; position: absolute; right: 22%; bottom: calc(var(--ss) * -.022); border: calc(var(--ss) * .014) solid transparent;
   border-top: calc(var(--ss) * .022) solid #fff; border-bottom: 0; }
 
@@ -47,4 +47,13 @@
 /* room for the avatar above the frame: the card sits lower; portrait phones drop the logo (the CTA carries VENUE) */
 .re-avatar .re-card { margin-top: calc(var(--c) * .28); }
 .rate-end.re-land.re-avatar .re-card { margin-top: calc(var(--c) * .30); }
-.re-avatar:not(.re-land) .re-logo { display: none; }
+/* portrait: the VENUE logo stays (approved layout); the card drops lower so the avatar sits under it */
+.rate-end.re-avatar:not(.re-land) .re-card { margin-top: calc(var(--c) * .40); }
+.rate-end.re-avatar:not(.re-land) .re-av { width: 50%; right: -9%; top: -29%; }
+/* avatar on the left when that hides fewer markers: mirrored so she gestures into the room */
+.intro-av.side-l .intro-img { right: auto; left: 0; transform: translateX(-35%) scaleX(-1); }
+.intro-av.side-l.on .intro-img { transform: scaleX(-1); }
+.intro-av.side-l.off .intro-img { transform: translateX(-35%) scaleX(-1); }
+.intro-av.side-l .intro-bubble { right: auto; left: 4%; transform-origin: 20% 100%; }
+.intro-av.side-l .intro-bubble::after { right: auto; left: 22%; }
+.intro-hold { opacity: 0 !important; pointer-events: none !important; }

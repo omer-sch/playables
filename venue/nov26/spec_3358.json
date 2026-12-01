@@ -1,3 +1,1 @@
-{"order": ["wallpaper","wood","floor","Pouf","Centerpiece","Candle","PendantLight"],
- "z": ["wallpaper","floor","wood","PendantLight","Centerpiece","Candle","Pouf"],
- "labels": {"wallpaper":"Wallpaper","wood":"Wood","floor":"Floor","Pouf":"Pouf","Centerpiece":"Centerpiece","Candle":"Candle","PendantLight":"Pendant Light"}}
+{"order": ["wallpaper", "wood", "floor", "Pouf", "Centerpiece", "Candle", "PendantLight"], "z": ["wallpaper", "floor", "wood", "PendantLight", "Centerpiece", "Candle", "Pouf"], "labels": {"wallpaper": "Wallpaper", "wood": "Cabinets & panels", "floor": "Floor", "Pouf": "Pouf", "Centerpiece": "Flowers", "Candle": "Candle", "PendantLight": "Pendant light"}, "hot": {"Centerpiece": [69, 58], "Candle": [55.5, 70]}}

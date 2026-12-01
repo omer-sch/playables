@@ -1,3 +1,1 @@
-{"order": ["Dog3","ChristmasTree","Paint","Wood","Cotton","Linen","Rug","Centerpiece"],
- "z": ["Paint","Wood","Centerpiece","ChristmasTree","Rug","Cotton","Linen","Dog3"],
- "labels": {"Dog3":"Dog","ChristmasTree":"Christmas Tree","Paint":"Paint","Wood":"Wood","Cotton":"Cotton","Linen":"Linen","Rug":"Rug","Centerpiece":"Centerpiece"}}
+{"order": ["Dog3", "ChristmasTree", "Paint", "Wood", "Cotton", "Linen", "Rug", "Centerpiece"], "z": ["Paint", "Wood", "Centerpiece", "ChristmasTree", "Rug", "Cotton", "Linen", "Dog3"], "labels": {"Dog3": "Dog", "ChristmasTree": "Christmas tree", "Paint": "Walls", "Wood": "Fireplace", "Cotton": "Cushion & throw", "Linen": "Armchair", "Rug": "Rug", "Centerpiece": "Centerpiece"}, "hot": {"Wood": [66, 37.5]}}
