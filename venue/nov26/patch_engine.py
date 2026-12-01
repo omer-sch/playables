@@ -144,5 +144,10 @@ rep("    setTimeout(function () { p.classList.remove('on'); }, 1250);\n    setTi
 # (4) end card: a class when a speaker (avatar / Santa) leans on the frame
 rep("    if (R.avatar && A.ui.avatarEnd) { var ra = el('img', 're-av', card);", "    if (R.avatar && A.ui.avatarEnd) { rateEl.classList.add('re-has-av'); var ra = el('img', 're-av', card);")
 
+# (5) Limor 1 Dec: Christmas end cards show 5 stars instead of "★ ???"
+rep("    var pill = el('div', 're-pill', card);\n", "    var pill = el('div', 're-pill', card);\n    if (R.stars) pill.classList.add('re-pill-stars');\n")
+rep("    el('span', 're-q', pill).textContent = R.score || '?.??';\n",
+    "    if (R.stars) { pill.innerHTML = ''; for (var si = 0; si < R.stars; si++) { if (A.ui.star) { var s5 = el('img', 're-star', pill); s5.src = A.ui.star; s5.draggable = false; } else el('span', 're-star-t', pill).textContent = '\u2605'; } }\n    else el('span', 're-q', pill).textContent = R.score || '?.??';\n")
+
 open(dst, 'w', encoding='utf-8').write(s)
 print('ok', len(s))

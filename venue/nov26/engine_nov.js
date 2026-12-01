@@ -719,8 +719,10 @@
     else { var cl = scene.cloneNode(true); cl.className += ' re-clone'; Array.prototype.forEach.call(cl.querySelectorAll('.hot-wrap,.layer.fx,.tap-chip,.preview-flash'), function (n) { n.parentNode.removeChild(n); }); frame.appendChild(cl); }
     if (A.ui.sparkle) { ['s1', 's2', 's3'].forEach(function (k) { var sp = el('img', 're-spark ' + k, card); sp.src = A.ui.sparkle; sp.draggable = false; }); }
     var pill = el('div', 're-pill', card);
+    if (R.stars) pill.classList.add('re-pill-stars');
     if (A.ui.star) { var st = el('img', 're-star', pill); st.src = A.ui.star; st.draggable = false; } else { el('span', 're-star-t', pill).textContent = '★'; }
-    el('span', 're-q', pill).textContent = R.score || '?.??';
+    if (R.stars) { pill.innerHTML = ''; for (var si = 0; si < R.stars; si++) { if (A.ui.star) { var s5 = el('img', 're-star', pill); s5.src = A.ui.star; s5.draggable = false; } else el('span', 're-star-t', pill).textContent = '★'; } }
+    else el('span', 're-q', pill).textContent = R.score || '?.??';
     if (R.avatar && A.ui.avatarEnd) { rateEl.classList.add('re-has-av'); var ra = el('img', 're-av', card); ra.src = A.ui.avatarEnd; ra.draggable = false; ra.alt = ''; }
     if (R.bubble) { var rb = el('div', 're-bubble', card); if (R.bubble.big) el('div', 're-b-big', rb).textContent = R.bubble.big; if (R.bubble.text) el('div', 're-b-text', rb).textContent = R.bubble.text; }
     var side = el('div', 're-side', wrap);

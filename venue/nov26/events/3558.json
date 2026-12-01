@@ -12,7 +12,6 @@
    "Design your perfect",
    "Christmas Venue"
   ],
-  "score": "???",
   "cta": "Download",
   "noHand": true,
   "theme": "re-xmas",
@@ -23,7 +22,8 @@
   "sound": "hoho",
   "soundAt": 1300,
   "avatar": true,
-  "cScale": 0.84
+  "cScale": 0.84,
+  "stars": 5
  },
  "audio": {
   "music": "/home/claude/kits/audio/m0_envato.mp3",

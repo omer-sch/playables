@@ -103,3 +103,6 @@
 .re-xmas.re-has-av:not(.re-land) .re-av { width: 46%; right: 3%; }
 .rate-end.re-xmas.re-has-av:not(.re-land) .re-card { margin-top: calc(var(--c) * .56); }
 .re-xmas.re-has-av:not(.re-land) .re-bubble { font-size: max(10px, calc(var(--c) * .042)); padding: .45em .6em .5em; box-sizing: border-box; }
+/* Limor 1 Dec: 5 stars on the Christmas end card */
+.re-pill.re-pill-stars { display: flex; gap: .12em; padding: .32em .7em .36em; }
+.re-pill.re-pill-stars .re-star { width: .95em; height: .95em; }
