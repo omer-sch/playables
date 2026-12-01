@@ -4,8 +4,8 @@
   "line": "Make this bold lounge feel cozy and inviting",
   "avatar": true
  },
- "introMs": 3600,
- "handEarly": 3800,
+ "introMs": 0,
+ "handEarly": 900,
  "rating": {
   "lines": [
    "Great Job!",
@@ -22,5 +22,14 @@
   "avatar": "/home/claude/kits/av/a0_intro.webp",
   "avatarEnd": "/home/claude/kits/av/a0_end.webp"
  },
- "out": "soulful-expressions-3422.html"
+ "out": "soulful-expressions-3422.html",
+ "introBtn": "Start designing",
+ "browse": false,
+ "logoCta": true,
+ "logoCtaAfter": 1,
+ "popCenter": false,
+ "endWait": 2600,
+ "audio": {
+  "music": "/home/claude/kits/audio/m2.mp3"
+ }
 }

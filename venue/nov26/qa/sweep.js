@@ -27,12 +27,13 @@ const [,, file, W, H, out, shots='1'] = process.argv;
   hk.o.forEach(x => checks.push(x));
   let picks = 0, guard = 0, shotCards = false;
   const firstStore = await p.evaluate(() => window.__stores.length);
-  while (guard++ < 60) {
+  while (guard++ < 160) {
     const s = await st();
     if (s === 'endcard' || s === 'earlyCut' || s === 'rating') break;
     if (s === 'idle') {
-      const c = await center('.hot-wrap:not(.hot-done) .hot');
-      if (!c) { await p.waitForTimeout(300); continue; }
+      /* like a person: only a + that can actually be seen and tapped (not under the open card panel / intro) */
+      const c = await p.evaluate(() => { for (const w of document.querySelectorAll('.hot-wrap:not(.hot-done)')) { const e = w.querySelector('.hot') || w; const r = e.getBoundingClientRect(); if (r.width < 4) continue; const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); if (t && w.contains(t)) return [x, y]; } return null; });
+      if (!c) { const ic = await p.evaluate(() => { if (!document.querySelector('.intro')) return null; const r = document.querySelector('.scene').getBoundingClientRect(); return [r.left + r.width * .5, r.top + r.height * .5]; }); if (ic) await p.mouse.click(ic[0], ic[1]); await p.waitForTimeout(400); continue; }
       await p.mouse.click(c[0], c[1]);
       await p.waitForTimeout(700);
     } else if (s === 'catalog') {

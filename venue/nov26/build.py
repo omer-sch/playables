@@ -27,6 +27,8 @@ cfg['title'] = E['name']
 cfg['copy']['hero'] = []; cfg['copy']['verb'] = ''; cfg['copy']['rest'] = ''
 cfg['hook'] = False
 cfg['intro'] = E['intro']; cfg['introMs'] = E.get('introMs', 3400); cfg['handEarly'] = E.get('handEarly', 3600)
+for k in ('introBtn', 'browse', 'logoCta', 'logoCtaAfter', 'popCenter', 'endWait'):
+    if k in E: cfg[k] = E[k]
 cfg['ending'] = 'rating'
 cfg['rating'] = E['rating']
 n = len(P['slots'])

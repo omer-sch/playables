@@ -36,7 +36,7 @@
       a.preload = 'auto';
       if (k === 'music') { a.loop = true; a.volume = 0.45; }
       else if (k === 'tick') { a.volume = 0.35; }
-      else if (k === 'vo' || k === 'hoho') { a.volume = 1; }
+      else if (k === 'vo') { a.volume = 1; } else if (k === 'hoho') { a.volume = 0.75; }
       else { a.volume = 0.8; }
       audio[k] = a;
     });
@@ -190,6 +190,7 @@
   var cozyPicked = false, guidePill = null, trayOpenedAt = 0, trayOpenedPerf = 0, trayClosedAt = 0, pendingSlot = null, lastPickedSlot = null, nodesDone = 0, midFired = {};
   function onHotspot(slot, auto) {
     if (busy) { if (!auto) pendingSlot = slot; return; }
+    if (C.browse) { clearTimeout(browseTimer); if (endTimer) { clearTimeout(endTimer); endTimer = setTimeout(function () { if (!busy) { closeTray(); C.ending === 'rating' ? ratingEnd() : payoff(); } }, (C.endWait || 2600) + 2400); } }
     if (slot.done && auto) return;            /* the guide never reopens a finished object; a person may */
     if (!auto) startMusicOnce();
     hideHand();
@@ -212,6 +213,7 @@
         im.src = A.thumbs[opt.thumb] || A.items[opt.img];
         im.draggable = false;
       }
+      if (C.browse && slot._picked === opt.img) card.classList.add('card-sel');
       card.addEventListener('pointerdown', function (e) { e.preventDefault(); if (e.timeStamp - trayOpenedPerf < 100) return; onPick(slot, opt, card); }, { passive: false });
     });
     if (C.hand) { clearTimeout(idleTimer); idleTimer = setTimeout(function () { if (QA.state === 'catalog') pointHandAtCard(); }, 6500); }
@@ -361,7 +363,7 @@
       if (slot.mirror) { var tw = slotById(slot.mirror); if (tw) { var mi = opt.img.replace(slot.id + '_', tw.id + '_'), mo = tw.options.filter(function (o) { return o.img === mi; })[0];
         if (mo) { setTimeout(function () { placeItem(tw, mo, true); }, 140); tw._picked = mo.img; if (!tw.done) { tw.done = true; picksDone++; } } } }
       if (!repick) { slot.done = true; picksDone++; slot._hot.classList.add('hot-done'); }
-      if (picksDone === 3 && C.logoCta === true) { var blc = root.querySelector('.brand-logo'); if (blc && !blc._cta) { blc._cta = 1; blc.style.pointerEvents = 'auto'; blc.style.cursor = 'pointer'; blc.addEventListener('pointerdown', function (e) { if (submitted) return; e.preventDefault(); e.stopPropagation(); QA.beats.logoCta = (QA.beats.logoCta || 0) + 1; fireCta(); }, { passive: false }); } }
+      if (picksDone >= (C.logoCtaAfter || 3) && C.logoCta === true) { var blc = root.querySelector('.brand-logo'); if (blc && !blc._cta) { blc._cta = 1; blc.style.pointerEvents = 'auto'; blc.style.cursor = 'pointer'; blc.addEventListener('pointerdown', function (e) { if (submitted) return; e.preventDefault(); e.stopPropagation(); QA.beats.logoCta = (QA.beats.logoCta || 0) + 1; fireCta(); }, { passive: false }); } }
       QA.beats.picks = picksDone; QA.beats.repicks = (QA.beats.repicks || 0) + (repick ? 1 : 0);
       C.slots.forEach(function (o) { if (o.after === slot.id && o._hot) o._hot.classList.remove('hot-hidden'); });
       if (progressEl) {
@@ -375,19 +377,27 @@
       }
       QA.state = 'idle';
     }, 95);
+    clearTimeout(endTimer); clearTimeout(browseTimer);
     setTimeout(function () {
-      closeTray();
+      if (!C.browse) closeTray();
       busy = false;
       /* 2026-11-11 (Emily via Limor): early-click version — the end card cuts in once the 5th node is done */
       if (C.ending === 'early' && nodesDone >= (C.earlyAfter || 5) && picksDone < totalSlots) { pendingSlot = null; earlyEnd(); return; }
       if (pendingSlot) { var ps = pendingSlot; pendingSlot = null; if (picksDone < totalSlots) { setTimeout(function () { onHotspot(ps); }, 30); return; } }
       if (picksDone >= totalSlots) document.body.classList.add('final');
+      /* (5) browse: the end waits until the player stops switching (each card tap restarts the wait) */
+      if (picksDone >= totalSlots && C.browse) { endTimer = setTimeout(function () { if (!busy) { closeTray(); C.ending === 'rating' ? ratingEnd() : payoff(); } }, C.endWait || 2600); return; }
       if (picksDone >= totalSlots) setTimeout(C.ending === 'rating' ? ratingEnd : (C.ending === 'vote' ? submitBeat : payoff), C.ending === 'vote' ? 600 : (C.ending === 'rating' ? 650 : 850));
+      if (C.browse) { var mbb = repick ? null : midFor(); if (mbb) midBeat(mbb);
+        /* the open panel never hides a +: where it sits over the room (desktop / landscape) it folds away after a pause */
+        browseTimer = setTimeout(function () { if (busy) return; if (trayInRoomNow()) { closeTray(); QA.state = 'idle'; } pointHandAtNextHotspot(); }, C.browseWait || 2200); return; }
       else if (C.autoOpen || C.guideFast) { var mb = midFor(); if (mb) midBeat(mb); setTimeout(function () { pointHandAtNextHotspot(); }, mb ? (mb.light ? 900 : 1500) : 360); }
       else scheduleHand(function () { pointHandAtNextHotspot(); });
     }, 480);
   }
 
+  var endTimer = null, browseTimer = null;
+  function trayInRoomNow() { var t = trayGrid.getBoundingClientRect(), sr = scene.getBoundingClientRect(); return t.top < sr.bottom - 4 && t.bottom > sr.top; }
   function slotById(id) { for (var i = 0; i < C.slots.length; i++) if (C.slots[i].id === id) return C.slots[i]; return null; }
   /* mid-session beat (critic round 1): a full-room sparkle sweep + a warm word, no counter, no stars */
   var softEl = null;
@@ -412,8 +422,10 @@
     var s = lastPickedSlot; if (!s || !s.hot) return;
     var p = el('div', 'cheer-pop-pill', root); p.textContent = mb.text;
     var sr = scene.getBoundingClientRect(), rr = root.getBoundingClientRect(), band = sr.top - rr.top, sideB = sr.left - rr.left;
+    if (C.popCenter) { p.style.left = Math.round(sr.left - rr.left + sceneSide / 2) + 'px'; p.style.top = Math.round(sr.top - rr.top + sceneSide * 0.42) + 'px'; p.classList.add('pop-center'); }
+    else {
     p.style.left = Math.round(sr.left - rr.left + sceneSide / 2) + 'px';
-    if (rr.width <= rr.height && band >= 90) p.style.top = Math.round(Math.max(logoBottom() + 28, band * 0.58)) + 'px';
+    if (rr.width <= rr.height && band >= 90) { p.style.top = Math.round(Math.max(logoBottom() + 30, band - 40)) + 'px'; p.classList.add('pop-phone'); }
     else {
       /* over the room: the first spot that touches no marker, no label and not the piece just placed */
       var blocks = [].slice.call(root.querySelectorAll('.hot-wrap, .tap-chip.chip-on')).filter(function (e) { return getComputedStyle(e).opacity !== '0' && getComputedStyle(e).visibility !== 'hidden'; }).map(function (e) { return e.getBoundingClientRect(); });
@@ -433,10 +445,11 @@
       p.style.left = Math.round(sr.left - rr.left + sceneSide * best[0]) + 'px';
       p.style.top = Math.round(sr.top - rr.top + sceneSide * best[1]) + 'px'; }
     }
+    }
     play('sparkle'); burst(s.hot[0], s.hot[1], 8, 140);
     requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add('on'); }); });
-    setTimeout(function () { p.classList.remove('on'); }, 1250);
-    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 1700);
+    setTimeout(function () { p.classList.remove('on'); }, 1800);
+    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 2250);
   }
   function midBeat(mb) {
     if (mb && mb.light) return cheerPop(mb);
@@ -479,7 +492,8 @@
   /* ---------- tutorial hand ---------- */
   function scheduleHand(fn) {
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(fn, started ? 3800 : ((C.hook || C.intro) ? (C.handEarly || 2400) : 700));
+    var fn2 = function () { if (introEl) { idleTimer = setTimeout(fn2, 400); return; } fn(); };
+    idleTimer = setTimeout(fn2, started ? 3800 : ((C.hook || C.intro) ? (C.handEarly || 2400) : 700));
   }
   var guideChip = null;
   function hideHand() { clearTimeout(hand._jt);
@@ -492,6 +506,7 @@
   /* client reference device: the next object's marker flashes + a small label calls the tap.
      The chip is clamped to the visible frame (feedback 2026-08-25: it was cut at the edges). */
   function pointHandAtNextHotspot() {
+    if (introEl) return;
     var next = C.slots.filter(function (s) { return !s.done && (!s.after || C.slots.filter(function (o) { return o.id === s.after; })[0].done); })[0];
     if (!next) return;
     if (C.autoOpen && (autoArmed || started) && !busy && activeSlot !== next) { onHotspot(next, true); }
@@ -501,6 +516,7 @@
     if (activeSlot !== next && picksDone < (C.markerHandPicks || 99)) pointHandAtMarker(next);
   }
   function showChipFor(next) {
+    if (introEl) return;
     if (!guideChip) guideChip = el('div', 'tap-chip', hotLayer);
     /* the instruction pill already says "tap a +": the chip names the object instead */
     guideChip.textContent = ((activeSlot === next || C.copy.instruction) && next.label) ? (C.lastTouch && C.slots.filter(function (z) { return !z.done; }).length === 1 && !next.done && !(next.twinOf && slotById(next.twinOf) && slotById(next.twinOf).done && next.matchLabel) ? C.lastTouch : (next.twinOf && slotById(next.twinOf) && slotById(next.twinOf).done && next.matchLabel ? next.matchLabel : next.label)) : ((C.copy && C.copy.guide) || 'Tap to style!');
@@ -554,6 +570,7 @@
   }
   function hideHandOnly() { clearTimeout(handTimer); clearTimeout(hand._jt); hand.classList.remove('hand-on'); }
   function pointHandAtMarker(slot) {
+    if (introEl) return;
     if (!C.hand || !slot || !slot._hot) return;
     if (C.chipApproved && slot.hot[1] < 22) { hideHandOnly(); return; }
     clearTimeout(handTimer);
@@ -583,20 +600,24 @@
       if (cover(true) < cover(false)) introEl.classList.add('side-l');
       QA.introCover = Math.min(cover(true), cover(false));
     }
-    var b = el('div', 'intro-bubble', introEl); b.textContent = I.line;
+    var b = el('div', 'intro-bubble' + (I.sticker && A.ui.introSticker ? ' intro-sticker' : ''), introEl);
+    if (I.sticker && A.ui.introSticker) { var si = el('img', 'intro-sticker-img', b); si.src = A.ui.introSticker; si.alt = I.line; si.draggable = false; }
+    else el('div', 'intro-text', b).textContent = I.line;
     var fit = function () {
       if (!introEl) return; var r = scene.getBoundingClientRect(); if (r.width < 10) return;
       var rr = root.getBoundingClientRect(); introEl.style.left = Math.round(r.left - rr.left) + 'px'; introEl.style.top = Math.round(r.top - rr.top) + 'px'; introEl.style.width = Math.round(r.width) + 'px'; introEl.style.height = Math.round(r.height) + 'px';
       introEl.style.setProperty('--ss', Math.round(r.width) + 'px');
       /* portrait phones: the line sits in the free band above the room instead of over the + markers */
-      var band = !av && r.top >= 96 && innerHeight > innerWidth; introEl.classList.toggle('in-band', band);
+      var band = !av && r.top >= 96 && innerHeight > innerWidth && (!I.sticker || r.top >= r.width * 0.32 + 76); introEl.classList.toggle('in-band', band);
       if (band) { introEl.style.setProperty('--band', Math.round(r.top) + 'px'); }
     };
     fit(); [30, 120, 400, 900].forEach(function (t) { setTimeout(fit, t); }); window.addEventListener('resize', function () { setTimeout(fit, 60); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (introEl) introEl.classList.add('on'); }); });
     hotLayer.style.transition = 'opacity .45s ease'; hotLayer.classList.add('intro-hold'); /* + markers wait for the intro, so nothing hides under the avatar or the line */
-    var gone = false, go = function () { if (gone || !introEl) return; gone = true; hotLayer.classList.remove('intro-hold'); var e = introEl; e.classList.remove('on'); e.classList.add('off'); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); if (introEl === e) introEl = null; }, 650); };
-    setTimeout(go, C.introMs || 3400);
+    var gone = false, go = function () { if (gone || !introEl) return; gone = true; hotLayer.classList.remove('intro-hold'); document.body.classList.remove('intro-up'); var e = introEl; setTimeout(function () { if (!started) pointHandAtNextHotspot(); }, 700); e.classList.remove('on'); e.classList.add('off'); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); if (introEl === e) introEl = null; }, 650); };
+    if (C.introMs) setTimeout(go, C.introMs);
+    if (C.introBtn) { var ib = el('div', 'intro-btn', b); ib.textContent = C.introBtn; }
+    document.body.classList.add('intro-up');
     var t0 = Date.now();
     document.addEventListener('pointerdown', function introTap() { if (Date.now() - t0 < 350) return; document.removeEventListener('pointerdown', introTap, true); go(); }, true);
     QA.beats.intro = Date.now();
@@ -700,7 +721,7 @@
     var pill = el('div', 're-pill', card);
     if (A.ui.star) { var st = el('img', 're-star', pill); st.src = A.ui.star; st.draggable = false; } else { el('span', 're-star-t', pill).textContent = '★'; }
     el('span', 're-q', pill).textContent = R.score || '?.??';
-    if (R.avatar && A.ui.avatarEnd) { var ra = el('img', 're-av', card); ra.src = A.ui.avatarEnd; ra.draggable = false; ra.alt = ''; }
+    if (R.avatar && A.ui.avatarEnd) { rateEl.classList.add('re-has-av'); var ra = el('img', 're-av', card); ra.src = A.ui.avatarEnd; ra.draggable = false; ra.alt = ''; }
     if (R.bubble) { var rb = el('div', 're-bubble', card); if (R.bubble.big) el('div', 're-b-big', rb).textContent = R.bubble.big; if (R.bubble.text) el('div', 're-b-text', rb).textContent = R.bubble.text; }
     var side = el('div', 're-side', wrap);
     var rt = el('div', 're-title', side);
@@ -1121,7 +1142,7 @@
   var lastInput = Date.now();
   document.addEventListener('pointerdown', function () { lastInput = Date.now(); }, true);
   setInterval(function () {
-    if (!C.idleWatch || hooking || !hand || !QA.beats.roomShown) return;
+    if (!C.idleWatch || hooking || !hand || !QA.beats.roomShown || introEl) return;
     var quiet = Date.now() - lastInput;
     if (hand.classList.contains('hand-on')) return;
     var qRoom = nodesDone >= 3 ? 3000 : 4000, qCat = nodesDone >= 3 ? 3500 : 4000;

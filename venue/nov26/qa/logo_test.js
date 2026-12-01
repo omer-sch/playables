@@ -1,0 +1,25 @@
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+(async () => { const [,, f, W, H] = process.argv; const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +W, height: +H } });
+ await p.addInitScript(() => { window.__stores = []; window.open = (u) => { window.__stores.push(u); return null; }; });
+ await p.goto('file://' + f); await p.waitForFunction(() => window.__qa && window.__qa.state === 'idle', null, { timeout: 20000 });
+ const shot = async (n) => p.screenshot({ path: `/home/claude/qa/sw3/lt_${W}_${n}.png` });
+ await p.waitForTimeout(2500); await shot('a_intro_waiting');               // intro must still be up after 2.5 s
+ const introUp = await p.evaluate(() => !!document.querySelector('.intro.on'));
+ const sc = await p.evaluate(() => { const r = document.querySelector('.scene').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+ await p.mouse.click(sc[0], sc[1]); await p.waitForTimeout(900);
+ const introGone = await p.evaluate(() => !document.querySelector('.intro'));
+ const logo0 = await p.evaluate(() => { const r = document.querySelector('.brand-logo').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+ const before = await p.evaluate(() => window.__stores.length); await p.mouse.click(logo0[0], logo0[1]); await p.waitForTimeout(300);
+ const logoBeforePick = await p.evaluate((b) => window.__stores.length - b, before);
+ const hot = await p.evaluate(() => { const e = document.querySelector('.hot-wrap .hot'); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+ await p.mouse.click(hot[0], hot[1]); await p.waitForTimeout(900);
+ const cards = await p.evaluate(() => [...document.querySelectorAll('.tray-grid > *')].map(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }));
+ await p.mouse.click(cards[1][0], cards[1][1]); await p.waitForTimeout(700);
+ const trayOpenAfterPick = await p.evaluate(() => document.querySelector('.tray').classList.contains('tray-open'));
+ await p.mouse.click(cards[4][0], cards[4][1]); await p.waitForTimeout(700); await shot('b_browse');
+ const picked = await p.evaluate(() => window.__qa.beats.picks); const repicks = await p.evaluate(() => window.__qa.beats.repicks);
+ const b2 = await p.evaluate(() => window.__stores.length); await p.mouse.click(logo0[0], logo0[1]); await p.waitForTimeout(300);
+ const logoAfterPick = await p.evaluate((b) => window.__stores.length - b, b2);
+ await p.waitForTimeout(3000); await shot('c_after_wait');
+ const pops = await p.evaluate(() => [...document.querySelectorAll('.cheer-pop-pill')].map(e => e.className));
+ const lb = await p.evaluate(() => window.__qa.beats.logoCta || 0); console.log(JSON.stringify({ lb, W, H, introUp, introGone, logoBeforePick, trayOpenAfterPick, picked, repicks, logoAfterPick })); await b.close(); })();
