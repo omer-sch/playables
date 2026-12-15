@@ -20,8 +20,8 @@
   "Wood": "Cabinets",
   "TableCloth": "Tablecloth",
   "CandleMat03": "Holder rings",
-  "CandleMat01": "Holder columns",
-  "CandleMat02": "Holder bases"
+  "CandleMat01": "Columns & feet",
+  "CandleMat02": "Bases & tops"
  },
  "hot": {
   "CandleMat01": [

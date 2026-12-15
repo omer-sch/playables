@@ -37,4 +37,4 @@
 - Not changed on purpose (approved look): marker style, tray placement, tutorial hand during play, end-card proportions.
 
 - Label of the tapped marker stays under it while the cards are open (approved Nov26 behaviour); it hides only if it would sit under the card row or names another object.
-- Request cards: same size on every unit (88% of the room); the 3 'low' units (586, 595, 601) sit at the room bottom so the candles / cat print / flowers stay visible; 595 on portrait phones is 78% wide so the cat print reads.
+- Request cards: same size on every unit (88% of the room); the 3 'low' units (586, 595, 601) sit at the room bottom so the candles / cat print / flowers stay visible; 595 on portrait phones is 84% wide so the cat print reads.

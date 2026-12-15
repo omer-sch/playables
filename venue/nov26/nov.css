@@ -116,4 +116,7 @@
 
 /* 2026-12-15 Dec26 round-2 critics */
 .dec26 .choosing .tap-chip.chip-off { opacity: 0 !important; }
-@media (max-aspect-ratio: 3/4) { .dec26 .intro-line.intro-narrow:not(.in-band) .intro-bubble.intro-sticker { width: 78%; max-width: 78%; } }
+@media (max-aspect-ratio: 3/4) { .dec26 .intro-line.intro-narrow:not(.in-band) .intro-bubble.intro-sticker { width: 84%; max-width: 84%; } }
+@media (min-aspect-ratio: 1/1) { .dec26 .intro-line:not(.in-band) .intro-bubble.intro-sticker { width: 72%; max-width: 72%; } }
+.dec26 .pl-root:has(.tray.tray-open) .tap-chip.v37-below:not(.chip-off) { opacity: 1 !important; }
+.dec26 .intro-line.intro-low:not(.in-band) .intro-sticker .intro-btn { margin-top: -.15em; position: relative; }

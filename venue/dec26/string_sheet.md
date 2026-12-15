@@ -11,4 +11,4 @@
 | ??? (star pill) | end card | Dec26 brief |
 | Download + VENUE logo | end button | Dec26 brief "Download Venue" (same as approved Nov26 button) |
 
-Labels: 109 Wall, Surfboards, Wall art, Pendant light, Duvet, Pillows & throw, Rug | 586 Wall, Cabinets, Tablecloth, Holder rings, Holder columns, Holder bases | 595 Wall, Floor, Rug, Coffee table, Stool | 601 Wall, Table, Vase, Flowers, Front flowers, Glasses, Candle | 3536 Wall, Floor, Stair runner, Christmas tree, Garland, Mirror, Lanterns | 3571 Cabinets, Countertop, Mixer & plate, Bowl & utensils, Cookies, Cake, Decor
+Labels: 109 Wall, Surfboards, Wall art, Pendant light, Duvet, Pillows & throw, Rug | 586 Wall, Cabinets, Tablecloth, Holder rings, Columns & feet, Bases & tops | 595 Wall, Floor, Rug, Coffee table, Stool | 601 Wall, Table, Vase, Flowers, Front flowers, Glasses, Candle | 3536 Wall, Floor, Stair runner, Christmas tree, Garland, Mirror, Lanterns | 3571 Cabinets, Countertop, Mixer & plate, Bowl & utensils, Cookies, Cake, Decor
