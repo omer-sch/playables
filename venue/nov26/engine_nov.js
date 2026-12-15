@@ -638,7 +638,7 @@
       var ratio = (si.naturalHeight && si.naturalWidth) ? si.naturalHeight / si.naturalWidth : 0.48;
       var fs = Math.round(Math.max(17, Math.min(30, w * 0.046)));
       bt.style.fontSize = fs + 'px';
-      var bh = bt.offsetHeight || Math.round(fs * 2.1), gapB = Math.round(Math.max(16, h * 0.075)), gap = Math.round(Math.max(14, w * 0.035));
+      var bh = bt.offsetHeight || Math.round(fs * 2.1), gapB = Math.round(Math.max(16, h * 0.075)), gap = Math.round(Math.max(22, w * 0.055)); /* Fable: 13 px still read as touching */
       var btTop = h - gapB - bh; bt.style.top = btTop + 'px';
       var topM = Math.round(Math.max(14, h * 0.05));
       var ch = Math.round(cw * ratio);

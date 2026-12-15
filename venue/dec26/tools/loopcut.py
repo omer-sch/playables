@@ -6,7 +6,7 @@ usage: python3 loopcut.py src.mp3 out.mp3 [--max 34] [--lufs -14]
 import os, sys, subprocess, json, numpy as np, librosa, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--max', type=float, default=34); ap.add_argument('--min', type=float, default=18)
-ap.add_argument('--lufs', type=float, default=-14); ap.add_argument('--tail', type=float, default=3.5)
+ap.add_argument('--lufs', type=float, default=-14); ap.add_argument('--tail', type=float, default=3.5); ap.add_argument('--shift', type=float, default=0.0)
 a = ap.parse_args()
 SR = 44100
 y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', a.src, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32).copy()
@@ -39,6 +39,7 @@ for s0 in starts:
         nb = round((d - s0) / bar); sim += 0.15 if nb % 4 == 0 else 0
         if best is None or sim > best[0]: best = (sim, int(s0), int(d), nb)
 sim, s0, e0, nb = best
+sh = int(a.shift * SR); s0 += sh; e0 += sh  # cut just before the downbeat attack, not 10-15 ms into it
 out = y[s0:e0].copy()
 g = int(0.012 * SR); ramp = np.linspace(0, 1, g)
 out[:g] *= ramp; out[-g:] *= ramp[::-1]
