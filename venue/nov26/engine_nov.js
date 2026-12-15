@@ -221,7 +221,7 @@
        of the room gets the tray under the headline instead (the room's bottom stays visible). */
     if (false && C.mode === 'layers' && trayInRoom && !sideTray && (slot.tray === 'high' || (slot.hot[1] > 62 && slot.tray !== 'low'))) { tray.classList.add('tray-high'); tray.style.top = Math.round(sceneTopPx + sceneSide * 0.13) + 'px'; }
     else { tray.classList.remove('tray-high'); tray.style.top = ''; }
-    tray.classList.add('tray-open'); root.classList.add('choosing'); if (guidePill && guidePill !== 'done') guidePill.classList.remove('on'); setTimeout(clampRibbons, 380); trayOpenedAt = Date.now(); trayOpenedPerf = performance.now(); if (softEl) softEl.classList.add('off');
+    tray.classList.add('tray-open'); root.classList.add('choosing'); if (guidePill && guidePill !== 'done') guidePill.classList.remove('on'); setTimeout(clampRibbons, 380); [60, 420].forEach(function (t) { setTimeout(hideUnderTray, t); }); trayOpenedAt = Date.now(); trayOpenedPerf = performance.now(); if (softEl) softEl.classList.add('off');
     if (instrEl) { instrEl.classList.add('instr-out'); setTimeout(function () { if (instrEl && instrEl.parentNode) instrEl.parentNode.removeChild(instrEl); instrEl = null; }, 700); }
     if (!auto) play('open');
     QA.beats.catalogOpens++;
@@ -229,7 +229,16 @@
     if (QA.beats.catalogOpens <= (C.cardHandOpens || 99)) pointHandAtCard(); else if (C.chipApproved) pointHandAtMarker(slot); else hideHandOnly();
     if (C.chipApproved) [420, 800, 1200].forEach(function (dl) { setTimeout(function () { if (QA.state !== 'catalog') return; var b = trayGrid.getBoundingClientRect(), pad = 6; var over = function (a) { return a.right > b.left - pad && a.left < b.right + pad && a.bottom > b.top - pad && a.top < b.bottom + pad; }; if (guideChip) guideChip.style.visibility = (over(guideChip.getBoundingClientRect()) || (isLand && sceneSide < 480)) ? 'hidden' : ''; if (slot._hot && over(slot._hot.getBoundingClientRect())) hideHandOnly(); }, dl); }); showChipFor(slot);
   }
+  /* 2026-12-15 Dec26 critic: a + that the open card row covers is hidden while choosing, so no marker peeks out cut in half under the cards */
+  function hideUnderTray() {
+    if (!tray || !tray.classList.contains('tray-open')) return;
+    var cs = [].slice.call(tray.querySelectorAll('.tray-grid > *')).map(function (e) { return e.getBoundingClientRect(); });
+    if (!cs.length) return;
+    var t = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 }; cs.forEach(function (r) { t.l = Math.min(t.l, r.left); t.t = Math.min(t.t, r.top); t.r = Math.max(t.r, r.right); t.b = Math.max(t.b, r.bottom); });
+    [].slice.call(document.querySelectorAll('.hot-wrap')).forEach(function (w) { var r = w.getBoundingClientRect(); var hit = r.right > t.l - 6 && r.left < t.r + 6 && r.bottom > t.t - 8 && r.top < t.b + 6; w.classList.toggle('hot-under-tray', hit); });
+  }
   function closeTray() {
+    [].slice.call(document.querySelectorAll('.hot-under-tray')).forEach(function (w) { w.classList.remove('hot-under-tray'); });
     trayClosedAt = Date.now(); if (hand) hand.classList.remove('hand-on');
     if (softEl) { softEl.classList.add('off'); setTimeout(function () { if (softEl && Date.now() - trayClosedAt >= 880 && QA.state !== 'catalog' && !submitted) softEl.classList.remove('off'); }, 900); }
     tray.classList.remove('tray-open'); root.classList.remove('choosing'); if (guidePill && guidePill !== 'done' && nodesDone < 2) setTimeout(function () { if (guidePill && guidePill !== 'done' && !tray.classList.contains('tray-open')) guidePill.classList.add('on'); }, 500);
@@ -592,7 +601,7 @@
   var introEl = null;
   function buildIntro() {
     var I = C.intro, av = I.avatar && A.ui.avatar;
-    introEl = el('div', 'intro' + (av ? ' intro-av' : ' intro-line'), root);
+    introEl = el('div', 'intro' + (av ? ' intro-av' : ' intro-line') + (I.low ? ' intro-low' : ''), root);
     if (av) {
       var im = el('img', 'intro-img', introEl); im.src = A.ui.avatar; im.draggable = false; im.alt = '';
       /* stand on the side that hides fewer + markers (avatar ~ 36% x 52% of the room, bubble above her) */
@@ -600,7 +609,7 @@
       if (cover(true) < cover(false)) introEl.classList.add('side-l');
       QA.introCover = Math.min(cover(true), cover(false));
     }
-    var b = el('div', 'intro-bubble' + (I.sticker && A.ui.introSticker ? ' intro-sticker' : ''), introEl);
+    var b = el('div', 'intro-bubble' + (I.sticker && A.ui.introSticker ? ' intro-sticker' + (C.stickerRatio ? ' intro-wide' : '') : ''), introEl);
     if (I.sticker && A.ui.introSticker) { var si = el('img', 'intro-sticker-img', b); si.src = A.ui.introSticker; si.alt = I.line; si.draggable = false; }
     else el('div', 'intro-text', b).textContent = I.line;
     var fit = function () {
@@ -608,18 +617,18 @@
       var rr = root.getBoundingClientRect(); introEl.style.left = Math.round(r.left - rr.left) + 'px'; introEl.style.top = Math.round(r.top - rr.top) + 'px'; introEl.style.width = Math.round(r.width) + 'px'; introEl.style.height = Math.round(r.height) + 'px';
       introEl.style.setProperty('--ss', Math.round(r.width) + 'px');
       /* portrait phones: the line sits in the free band above the room instead of over the + markers */
-      var band = !av && r.top >= 96 && innerHeight > innerWidth && (!I.sticker || r.top >= r.width * 0.32 + 76); introEl.classList.toggle('in-band', band);
+      var band = !av && r.top >= 96 && innerHeight > innerWidth && (!I.sticker || (C.stickerRatio ? r.top >= Math.min(r.width * .88, innerWidth - 32) * C.stickerRatio + 132 : r.top >= r.width * 0.32 + 76)); /* Dec26: wide request cards only go in the band when card + button clear the logo */ introEl.classList.toggle('in-band', band);
       if (band) { introEl.style.setProperty('--band', Math.round(r.top) + 'px'); }
     };
     fit(); [30, 120, 400, 900].forEach(function (t) { setTimeout(fit, t); }); window.addEventListener('resize', function () { setTimeout(fit, 60); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (introEl) introEl.classList.add('on'); }); });
     hotLayer.style.transition = 'opacity .45s ease'; hotLayer.classList.add('intro-hold'); /* + markers wait for the intro, so nothing hides under the avatar or the line */
-    var gone = false, go = function () { if (gone || !introEl) return; gone = true; hotLayer.classList.remove('intro-hold'); document.body.classList.remove('intro-up'); var e = introEl; setTimeout(function () { if (!started) pointHandAtNextHotspot(); }, 700); e.classList.remove('on'); e.classList.add('off'); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); if (introEl === e) introEl = null; }, 650); };
+    var gone = false, go = function () { if (gone || !introEl) return; gone = true; setTimeout(function () { hotLayer.classList.remove('intro-hold'); }, 420); /* Dec26 critic: markers wake only after the dismissing tap is over, so that tap never opens a hidden marker */ document.body.classList.remove('intro-up'); var e = introEl; setTimeout(function () { if (!started) pointHandAtNextHotspot(); }, 700); e.classList.remove('on'); e.classList.add('off'); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); if (introEl === e) introEl = null; }, 650); };
     if (C.introMs) setTimeout(go, C.introMs);
     if (C.introBtn) { var ib = el('div', 'intro-btn', b); ib.textContent = C.introBtn; }
     document.body.classList.add('intro-up');
     var t0 = Date.now();
-    document.addEventListener('pointerdown', function introTap() { if (Date.now() - t0 < 350) return; document.removeEventListener('pointerdown', introTap, true); go(); }, true);
+    document.addEventListener('pointerdown', function introTap(ev) { if (Date.now() - t0 < 350) return; document.removeEventListener('pointerdown', introTap, true); if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); } var swallow = function (e2) { e2.stopPropagation(); e2.preventDefault(); }; document.addEventListener('click', swallow, true); document.addEventListener('pointerup', swallow, true); setTimeout(function () { document.removeEventListener('click', swallow, true); document.removeEventListener('pointerup', swallow, true); }, 450); go(); }, true);
     QA.beats.intro = Date.now();
   }
   /* ---------- payoff ---------- */
@@ -709,6 +718,8 @@
   function buildRating(src) {
     var R = C.rating || {};
     rateEl = el('div', 'rate-end', root);
+    /* 2026-12-15 Dec26 critic: the end-card backdrop is the FINAL design, cover-scaled and blurred over the whole screen (on ultrawide the outer band still showed the untouched room, with seams) */
+    if (C.endBgFinal) { var bgc = scene.cloneNode(true); bgc.className += ' re-clone re-bgclone'; Array.prototype.forEach.call(bgc.querySelectorAll('.hot-wrap,.layer.fx,.tap-chip,.preview-flash'), function (n) { n.parentNode.removeChild(n); }); var bgw = el('div', 're-bgwrap', rateEl); bgw.appendChild(bgc); }
     el('div', 're-bg', rateEl);
     var wrap = el('div', 're-wrap', rateEl);
     var logo = el('img', 're-logo', wrap); logo.src = A.ui.logo; logo.draggable = false; logo.alt = 'Venue';
@@ -735,6 +746,9 @@
     rateEl.addEventListener('pointerdown', function (ev) { ev.preventDefault(); if (Date.now() - shown < 900) return; cta.classList.add('pressed'); setTimeout(function () { cta.classList.remove('pressed'); }, 160); fireCta(); }, { passive: false });
     var bl = root.querySelector('.brand-logo'); if (bl) { bl.style.transition = 'opacity .4s ease'; bl.style.opacity = '0'; }
     reLayout(); window.addEventListener('resize', function () { reLayout(); setTimeout(reLayout, 250); });
+    /* 2026-12-15 Dec26 sweep: re-fit once the avatar image has decoded and the entrance transition has settled (a tall avatar touched the top edge on 16:9 desktops) */
+    var raImg = rateEl.querySelector('.re-av'); if (raImg && !raImg.complete) raImg.addEventListener('load', reLayout);
+    [400, 900, 1500, 2500, 4000].forEach(function (t) { setTimeout(reLayout, t); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { rateEl.classList.add('on'); }); });
     setTimeout(function () { cta.classList.add('on'); }, 1300);
     if (!R.noHand) setTimeout(function () { ecHand(cta.querySelector('.cta-image'), rateEl); }, 1900);
@@ -767,8 +781,8 @@
     /* 2026-12-01 sweep fix: shrink the frame until logo, avatar, frame and Download all fit on screen (iPad portrait cut both ends) */
     for (var fitN = 0; fitN < 8; fitN++) {
       var top = 1e9, bot = -1e9, lef = 1e9, rig = -1e9;
-      [].slice.call(rateEl.querySelectorAll('.re-logo, .re-card, .re-av, .re-bubble, .re-cta .cta-image')).forEach(function (e) { if (getComputedStyle(e).display === 'none') return; var r = e.getBoundingClientRect(); top = Math.min(top, r.top - rr.top); bot = Math.max(bot, r.bottom - rr.top); lef = Math.min(lef, r.left - rr.left); rig = Math.max(rig, r.right - rr.left); });
-      var over = Math.max(0, 10 - top) + Math.max(0, bot - H + 10) + Math.max(0, 6 - lef) + Math.max(0, rig - W + 6);
+      [].slice.call(rateEl.querySelectorAll('.re-logo, .re-card, .re-pill, .re-av, .re-bubble, .re-cta .cta-image')).forEach(function (e) { if (getComputedStyle(e).display === 'none') return; var r = e.getBoundingClientRect(); top = Math.min(top, r.top - rr.top); bot = Math.max(bot, r.bottom - rr.top); lef = Math.min(lef, r.left - rr.left); rig = Math.max(rig, r.right - rr.left); });
+      var over = Math.max(0, 16 - top) + Math.max(0, bot - H + 10) + Math.max(0, 6 - lef) + Math.max(0, rig - W + 6);
       if (over < 2) break;
       c *= Math.max(0.8, 1 - over / Math.max(H, W) * 1.3); rateEl.style.setProperty('--c', Math.round(c) + 'px');
     }

@@ -1,0 +1,29 @@
+{
+ "order": [
+  "Wall",
+  "Wood",
+  "Vase",
+  "Flower",
+  "Flower03",
+  "Glass",
+  "Candle"
+ ],
+ "z": [
+  "Wall",
+  "Wood",
+  "Vase",
+  "Glass",
+  "Candle",
+  "Flower",
+  "Flower03"
+ ],
+ "labels": {
+  "Wall": "Wall",
+  "Wood": "Table",
+  "Vase": "Vase",
+  "Flower": "Flowers",
+  "Flower03": "Front flowers",
+  "Glass": "Glasses",
+  "Candle": "Candle"
+ }
+}

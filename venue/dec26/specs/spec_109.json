@@ -1,0 +1,35 @@
+{
+ "order": [
+  "wall",
+  "surf",
+  "Frame",
+  "PendantLight",
+  "sheet",
+  "cushion",
+  "Rug"
+ ],
+ "z": [
+  "wall",
+  "surf",
+  "Frame",
+  "Rug",
+  "sheet",
+  "cushion",
+  "PendantLight"
+ ],
+ "labels": {
+  "wall": "Wall",
+  "surf": "Surfboards",
+  "Frame": "Wall art",
+  "PendantLight": "Pendant light",
+  "sheet": "Duvet",
+  "cushion": "Pillows & throw",
+  "Rug": "Rug"
+ },
+ "hot": {
+  "wall": [
+   74.0,
+   14.0
+  ]
+ }
+}

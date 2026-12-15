@@ -1,0 +1,43 @@
+{
+ "name": "Venue_Dec26_P_Event_LiveEvent000595",
+ "intro": {
+  "line": "This cat print is my favorite! Can you style a cozy space around it?",
+  "avatar": false,
+  "sticker": true,
+  "low": true
+ },
+ "introMs": 0,
+ "handEarly": 900,
+ "rating": {
+  "lines": [
+   "Great Job!",
+   "Time to see your score!"
+  ],
+  "score": "???",
+  "cta": "Download",
+  "noHand": true,
+  "theme": "re-avatar",
+  "avatar": true,
+  "cScale": 0.84
+ },
+ "ui": {
+  "introSticker": "/home/claude/dec26/ui/req_595.webp",
+  "avatarEnd": "/home/claude/dec26/ui/av_595.webp"
+ },
+ "out": "cozy-cat-print-595.html",
+ "introBtn": "Start designing",
+ "browse": false,
+ "logoCta": true,
+ "logoCtaAfter": 1,
+ "popCenter": false,
+ "endWait": 2600,
+ "audio": {
+  "music": "/home/claude/dec26/audio/music_595.mp3",
+  "open": "/home/claude/dec26/nov_assets/3422_open.mp3",
+  "tick": "/home/claude/dec26/nov_assets/3422_tick.mp3",
+  "reveal": "/home/claude/dec26/nov_assets/3422_reveal.mp3",
+  "sparkle": "/home/claude/dec26/nov_assets/3422_sparkle.mp3"
+ },
+ "stickerRatio": 0.5,
+ "endBgFinal": true
+}

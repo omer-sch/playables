@@ -1,0 +1,26 @@
+{
+ "order": [
+  "Wall",
+  "Wood",
+  "TableCloth",
+  "CandleMat03",
+  "CandleMat01",
+  "CandleMat02"
+ ],
+ "z": [
+  "Wall",
+  "Wood",
+  "TableCloth",
+  "CandleMat01",
+  "CandleMat02",
+  "CandleMat03"
+ ],
+ "labels": {
+  "Wall": "Wall",
+  "Wood": "Shelves",
+  "TableCloth": "Tablecloth",
+  "CandleMat03": "Candle rings",
+  "CandleMat01": "Candle centers",
+  "CandleMat02": "Candle accents"
+ }
+}

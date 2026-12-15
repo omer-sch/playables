@@ -27,7 +27,7 @@ cfg['title'] = E['name']
 cfg['copy']['hero'] = []; cfg['copy']['verb'] = ''; cfg['copy']['rest'] = ''
 cfg['hook'] = False
 cfg['intro'] = E['intro']; cfg['introMs'] = E.get('introMs', 3400); cfg['handEarly'] = E.get('handEarly', 3600)
-for k in ('introBtn', 'browse', 'logoCta', 'logoCtaAfter', 'popCenter', 'endWait'):
+for k in ('introBtn', 'browse', 'logoCta', 'logoCtaAfter', 'popCenter', 'endWait', 'stickerRatio', 'endBgFinal'):
     if k in E: cfg[k] = E[k]
 cfg['ending'] = 'rating'
 cfg['rating'] = E['rating']
@@ -46,6 +46,6 @@ h = tpl[:i] + json.dumps(cfg, ensure_ascii=False) + tpl[cfg_end:j] + json.dumps(
 assert h.count(eng_old) == 1
 h = h.replace(eng_old, eng_new)
 h = h.replace('</head>', '<style>' + css + '</style></head>', 1)
-h = re.sub(r'<title>[^<]*</title>', f"<title>{E['name']}</title>", h, 1)
+h = re.sub(r"<title>[^<]*</title>", f"<title>{E['name']}</title>", h, count=1)
 open(out_p, 'w', encoding='utf-8').write(h)
 print(out_p, len(h.encode()))

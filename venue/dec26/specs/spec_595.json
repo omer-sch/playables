@@ -1,0 +1,29 @@
+{
+ "order": [
+  "Wall",
+  "Ground",
+  "Rug",
+  "CoffeeTable",
+  "Stool"
+ ],
+ "z": [
+  "Wall",
+  "Ground",
+  "Rug",
+  "Stool",
+  "CoffeeTable"
+ ],
+ "labels": {
+  "Wall": "Wall",
+  "Ground": "Floor",
+  "Rug": "Rug",
+  "CoffeeTable": "Coffee table",
+  "Stool": "Stool"
+ },
+ "hot": {
+  "Ground": [
+   85.0,
+   71.0
+  ]
+ }
+}

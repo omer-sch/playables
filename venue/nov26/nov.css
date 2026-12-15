@@ -106,3 +106,10 @@
 /* Limor 1 Dec: 5 stars on the Christmas end card */
 .re-pill.re-pill-stars { display: flex; gap: .12em; padding: .32em .7em .36em; }
 .re-pill.re-pill-stars .re-star { width: .95em; height: .95em; }
+
+/* 2026-12-15 Dec26: full-screen blurred backdrop of the final design behind the end card (endBgFinal) */
+.re-bgwrap { position: absolute; left: 50%; top: 50%; width: 112vmax; height: 112vmax; transform: translate(-50%, -50%); filter: blur(26px); pointer-events: none; overflow: hidden; }
+.re-bgwrap .re-bgclone { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+.choosing .hot-wrap.hot-under-tray { opacity: 0 !important; transition: opacity .15s ease; }
+.intro-sticker.intro-wide .intro-btn { font-size: clamp(15px, calc(var(--ss) * .05), 38px); }
+.intro-line.intro-low:not(.in-band) .intro-bubble.intro-sticker { top: auto; bottom: max(4%, 12px); }

@@ -1,0 +1,29 @@
+{
+ "order": [
+  "Wall",
+  "Floor",
+  "Fabric",
+  "ChristmasTree",
+  "Garland2",
+  "Mirror",
+  "Lantern"
+ ],
+ "z": [
+  "Wall",
+  "Floor",
+  "Fabric",
+  "Mirror",
+  "ChristmasTree",
+  "Garland2",
+  "Lantern"
+ ],
+ "labels": {
+  "Wall": "Wall",
+  "Floor": "Floor",
+  "Fabric": "Stair runner",
+  "ChristmasTree": "Christmas tree",
+  "Garland2": "Garland",
+  "Mirror": "Mirror",
+  "Lantern": "Lanterns"
+ }
+}

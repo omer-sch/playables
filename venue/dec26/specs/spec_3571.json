@@ -1,0 +1,29 @@
+{
+ "order": [
+  "Wood",
+  "Marble",
+  "Ceramic",
+  "Metal",
+  "Biscuit3",
+  "Cake2",
+  "DecorTable03"
+ ],
+ "z": [
+  "Wood",
+  "Marble",
+  "Metal",
+  "Ceramic",
+  "Cake2",
+  "Biscuit3",
+  "DecorTable03"
+ ],
+ "labels": {
+  "Wood": "Cabinets",
+  "Marble": "Countertop",
+  "Ceramic": "Mixer & plate",
+  "Metal": "Bowl & utensils",
+  "Biscuit3": "Cookies",
+  "Cake2": "Cake",
+  "DecorTable03": "Decor"
+ }
+}
