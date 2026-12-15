@@ -168,6 +168,7 @@
     });
     QA.beats.hotspotsShown = Date.now();
     root.addEventListener('pointerdown', function (e) {
+      if (C.dec26 && QA.state === 'catalog' && e.timeStamp - trayOpenedPerf < 100) return; /* Fable 15 Dec: one near-miss tap was handled twice (open + miss) and the hand teleported */
       if (QA.state === 'catalog' && !(e.target.closest && e.target.closest('.tray,.hot-wrap'))) { tray.classList.remove('tray-wiggle'); void tray.offsetWidth; tray.classList.add('tray-wiggle'); pointHandAtCard(); return; }
       if (QA.state !== 'idle' || busy || !started || scene.contains(e.target) || (e.target.closest && e.target.closest('.tray,.soft-cta,.brand-logo'))) return;
       var nx = C.slots.filter(function (z) { return !z.done && !(z._hot && z._hot.classList.contains('hot-hidden')); })[0];
@@ -227,8 +228,8 @@
     if (!auto) play('open');
     QA.beats.catalogOpens++;
     QA.state = 'catalog';
-    if (QA.beats.catalogOpens <= (C.cardHandOpens || 99)) pointHandAtCard(); else if (C.chipApproved) pointHandAtMarker(slot); else hideHandOnly();
-    if (C.chipApproved) [420, 800, 1200].forEach(function (dl) { setTimeout(function () { if (QA.state !== 'catalog') return; var b = trayGrid.getBoundingClientRect(), pad = 6; var over = function (a) { return a.right > b.left - pad && a.left < b.right + pad && a.bottom > b.top - pad && a.top < b.bottom + pad; }; if (guideChip) guideChip.style.visibility = (over(guideChip.getBoundingClientRect()) || (isLand && sceneSide < 480)) ? 'hidden' : ''; if (slot._hot && over(slot._hot.getBoundingClientRect())) hideHandOnly(); }, dl); }); showChipFor(slot);
+    if (QA.beats.catalogOpens <= (C.cardHandOpens || 99)) pointHandAtCard(); else if (C.chipApproved && !C.dec26) pointHandAtMarker(slot); else hideHandOnly();
+    if (C.chipApproved) [420, 800, 1200].forEach(function (dl) { setTimeout(function () { if (QA.state !== 'catalog') return; var b = trayGrid.getBoundingClientRect(), pad = 6; var over = function (a) { return a.right > b.left - pad && a.left < b.right + pad && a.bottom > b.top - pad && a.top < b.bottom + pad; }; if (guideChip) guideChip.style.visibility = (over(guideChip.getBoundingClientRect()) || (isLand && sceneSide < 480)) ? 'hidden' : ''; if (!C.dec26 && slot._hot && over(slot._hot.getBoundingClientRect())) hideHandOnly(); }, dl); }); showChipFor(slot);
   }
   /* 2026-12-15 Dec26 critic: a + that the open card row covers is hidden while choosing, so no marker peeks out cut in half under the cards */
   function hideUnderTray() {
@@ -241,7 +242,7 @@
   }
   function closeTray() {
     [].slice.call(document.querySelectorAll('.hot-under-tray')).forEach(function (w) { w.classList.remove('hot-under-tray'); });
-    trayClosedAt = Date.now(); if (hand) hand.classList.remove('hand-on');
+    trayClosedAt = Date.now(); if (hand) { if (hand.classList.contains('hand-on')) hand._offAt = Date.now(); hand.classList.remove('hand-on'); }
     if (softEl) { softEl.classList.add('off'); setTimeout(function () { if (softEl && Date.now() - trayClosedAt >= 880 && QA.state !== 'catalog' && !submitted) softEl.classList.remove('off'); }, 900); }
     tray.classList.remove('tray-open'); root.classList.remove('choosing'); if (guidePill && guidePill !== 'done' && nodesDone < 2) setTimeout(function () { if (guidePill && guidePill !== 'done' && !tray.classList.contains('tray-open')) guidePill.classList.add('on'); }, 500);
     if (activeSlot) activeSlot._hot.classList.remove('hot-active');
@@ -574,13 +575,16 @@
     var r = elTarget.getBoundingClientRect(), rr = root.getBoundingClientRect();
     var hw = hand.offsetWidth || 80, hh = hand.offsetHeight || 120;
     var nl = Math.round(r.left - rr.left + r.width / 2 - hw * 0.37), nt = Math.round(r.top - rr.top + r.height / 2 - hh * 0.10);
-    var place = function () { hand.style.transition = 'opacity .25s ease'; hand.style.left = nl + 'px'; hand.style.top = nt + 'px'; void hand.offsetWidth; hand.classList.add('hand-on'); setTimeout(function () { hand.style.transition = ''; }, 260); };
+    var measure = function () { if (!C.dec26) return; r = elTarget.getBoundingClientRect(); rr = root.getBoundingClientRect(); nl = Math.round(r.left - rr.left + r.width / 2 - hw * 0.37); nt = Math.round(r.top - rr.top + r.height / 2 - hh * 0.10); };
+    measure();
+    var place = function () { measure(); hand.style.transition = 'opacity .25s ease'; hand.style.left = nl + 'px'; hand.style.top = nt + 'px'; void hand.offsetWidth; hand.classList.add('hand-on'); setTimeout(function () { hand.style.transition = ''; }, 260); };
     var far = hand.classList.contains('hand-on') && Math.abs((parseFloat(hand.style.left) || 0) - nl) + Math.abs((parseFloat(hand.style.top) || 0) - nt) > 120;
-    if (far) { hand.classList.remove('hand-on'); clearTimeout(hand._jt); hand._jt = setTimeout(place, 280); } else if (!hand.classList.contains('hand-on')) place();
+    var fadeLeft = (C.dec26 && !hand.classList.contains('hand-on')) ? 300 - (Date.now() - (hand._offAt || 0)) : 0;
+    if (far) { hand.classList.remove('hand-on'); hand._offAt = Date.now(); clearTimeout(hand._jt); hand._jt = setTimeout(place, 300); } else if (fadeLeft > 0) { clearTimeout(hand._jt); hand._jt = setTimeout(place, fadeLeft); } else if (!hand.classList.contains('hand-on')) place();
     else { hand.style.left = nl + 'px'; hand.style.top = nt + 'px'; hand.classList.add('hand-on'); }
     if (cb) handTimer = setTimeout(cb, 1150);
   }
-  function hideHandOnly() { clearTimeout(handTimer); clearTimeout(hand._jt); hand.classList.remove('hand-on'); }
+  function hideHandOnly() { clearTimeout(handTimer); clearTimeout(hand._jt); if (hand.classList.contains('hand-on')) hand._offAt = Date.now(); hand.classList.remove('hand-on'); }
   function pointHandAtMarker(slot) {
     if (introEl) return;
     if (!C.hand || !slot || !slot._hot) return;
@@ -596,7 +600,7 @@
       if (QA.state !== 'catalog') return;
       var cards = trayGrid.querySelectorAll('.card'), tgt = trayGrid.querySelector('.card-tagged') || cards[Math.min(4, cards.length - 1)] || cards[0];
       handTo(tgt, function () { handTimer = setTimeout(function () { hideHandOnly(); }, 1600); });
-    }, C.hook && !started ? 900 : 150);
+    }, C.hook && !started ? 900 : (C.dec26 ? Math.max(150, 360 - (Date.now() - trayOpenedAt)) : 150));
   }
 
 
@@ -620,15 +624,35 @@
       var rr = root.getBoundingClientRect(); introEl.style.left = Math.round(r.left - rr.left) + 'px'; introEl.style.top = Math.round(r.top - rr.top) + 'px'; introEl.style.width = Math.round(r.width) + 'px'; introEl.style.height = Math.round(r.height) + 'px';
       introEl.style.setProperty('--ss', Math.round(r.width) + 'px');
       /* portrait phones: the line sits in the free band above the room instead of over the + markers */
-      var band = !av && r.top >= 96 && innerHeight > innerWidth && (!I.sticker || (C.stickerRatio ? r.top >= Math.min(r.width * .88, innerWidth - 32) * C.stickerRatio + 132 : r.top >= r.width * 0.32 + 76)); /* Dec26: wide request cards only go in the band when card + button clear the logo */ introEl.classList.toggle('in-band', band);
+      var band = !C.dec26 && !av && r.top >= 96 && innerHeight > innerWidth && (!I.sticker || (C.stickerRatio ? r.top >= Math.min(r.width * .88, innerWidth - 32) * C.stickerRatio + 132 : r.top >= r.width * 0.32 + 76)); /* Dec26: wide request cards only go in the band when card + button clear the logo */ introEl.classList.toggle('in-band', band);
       if (band) { introEl.style.setProperty('--band', Math.round(r.top) + 'px'); }
+    };
+    /* 2026-12-15 Limor (Dec26 round 1): the request card was too big and the button was glued to it.
+       Card ~74% of the room on portrait phones, 60% elsewhere; "Start designing" sits on its own at the
+       lower middle of the room; low cards stack above it with a clear gap. */
+    var decFit = function () {
+      if (!C.dec26 || !introEl) return; var bt = introEl.querySelector('.intro-btn-free'); if (!bt || !si) return;
+      var w = introEl.offsetWidth, h = introEl.offsetHeight; if (w < 10) return;
+      var portrait = innerHeight > innerWidth * 1.15;
+      var cw = Math.round(w * (portrait ? (C.introCardW || 0.82) : (C.introCardWLand || 0.6)));
+      var ratio = (si.naturalHeight && si.naturalWidth) ? si.naturalHeight / si.naturalWidth : 0.48;
+      var fs = Math.round(Math.max(17, Math.min(30, w * 0.046)));
+      bt.style.fontSize = fs + 'px';
+      var bh = bt.offsetHeight || Math.round(fs * 2.1), gapB = Math.round(Math.max(16, h * 0.075)), gap = Math.round(Math.max(14, w * 0.035));
+      var btTop = h - gapB - bh; bt.style.top = btTop + 'px';
+      var topM = Math.round(Math.max(14, h * 0.05));
+      var ch = Math.round(cw * ratio);
+      if (I.low) { var cTop = btTop - gap - ch; if (cTop < topM) { ch = btTop - gap - topM; cw = Math.round(ch / ratio); cTop = topM; } b.style.top = cTop + 'px'; b.style.bottom = 'auto'; }
+      else { if (topM + ch + gap > btTop) { ch = btTop - gap - topM; cw = Math.round(ch / ratio); } b.style.top = topM + 'px'; b.style.bottom = 'auto'; }
+      b.style.width = cw + 'px'; b.style.maxWidth = cw + 'px';
+      QA.introFit = { card: [cw, ch], btnTop: btTop, btnH: bh, gap: I.low ? gap : (btTop - topM - ch), room: [w, h] };
     };
     fit(); [30, 120, 400, 900].forEach(function (t) { setTimeout(fit, t); }); window.addEventListener('resize', function () { setTimeout(fit, 60); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (introEl) introEl.classList.add('on'); }); });
     hotLayer.style.transition = 'opacity .45s ease'; hotLayer.classList.add('intro-hold'); /* + markers wait for the intro, so nothing hides under the avatar or the line */
     var gone = false, go = function () { if (gone || !introEl) return; gone = true; setTimeout(function () { hotLayer.classList.remove('intro-hold'); }, 420); /* Dec26 critic: markers wake only after the dismissing tap is over, so that tap never opens a hidden marker */ document.body.classList.remove('intro-up'); var e = introEl; setTimeout(function () { if (!started) pointHandAtNextHotspot(); }, 700); e.classList.remove('on'); e.classList.add('off'); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); if (introEl === e) introEl = null; }, 650); };
     if (C.introMs) setTimeout(go, C.introMs);
-    if (C.introBtn) { var ib = el('div', 'intro-btn', b); ib.textContent = C.introBtn; }
+    if (C.introBtn) { var ib = el('div', 'intro-btn', C.dec26 ? introEl : b); ib.textContent = C.introBtn; if (C.dec26) { ib.classList.add('intro-btn-free'); decFit(); [60, 200, 500, 1000].forEach(function (t) { setTimeout(decFit, t); }); window.addEventListener('resize', function () { setTimeout(decFit, 80); }); if (si && !si.complete) si.addEventListener('load', decFit); } }
     document.body.classList.add('intro-up');
     var t0 = Date.now();
     document.addEventListener('pointerdown', function introTap(ev) { if (Date.now() - t0 < 350) return; document.removeEventListener('pointerdown', introTap, true); if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); } var swallow = function (e2) { e2.stopPropagation(); e2.preventDefault(); }; document.addEventListener('click', swallow, true); document.addEventListener('pointerup', swallow, true); setTimeout(function () { document.removeEventListener('click', swallow, true); document.removeEventListener('pointerup', swallow, true); }, 450); go(); }, true);
@@ -1172,7 +1196,7 @@
   window.__fireCta = function () { fireCta(); };
   var voPlayed = false, autoArmed = false, hooking = false;
   function startMusicOnce() {
-    if (!started) { started = true; setTimeout(showContest, 700); if (instrEl) { instrEl.classList.add('instr-out'); setTimeout(function () { if (instrEl && instrEl.parentNode) instrEl.parentNode.removeChild(instrEl); instrEl = null; }, 700); } }
+    if (!started) { started = true; setTimeout(showContest, 700); if (instrEl && !C.dec26) { instrEl.classList.add('instr-out'); setTimeout(function () { if (instrEl && instrEl.parentNode) instrEl.parentNode.removeChild(instrEl); instrEl = null; }, 700); } }
     play('music');
     /* hook VO (Koren 2026-09-10): the headline is spoken the first time audio is allowed */
     if (C.hook && !voPlayed && audio.vo && QA.state !== 'endcard') { voPlayed = true; if (audio.music) audio.music.volume = 0.25; play('vo'); setTimeout(function () { if (audio.music) audio.music.volume = 0.45; }, 2600); }

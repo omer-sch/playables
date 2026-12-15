@@ -120,3 +120,11 @@
 @media (min-aspect-ratio: 1/1) { .dec26 .intro-line:not(.in-band) .intro-bubble.intro-sticker { width: 72%; max-width: 72%; } }
 .dec26 .pl-root:has(.tray.tray-open) .tap-chip.v37-below:not(.chip-off) { opacity: 1 !important; }
 .dec26 .intro-line.intro-low:not(.in-band) .intro-sticker .intro-btn { margin-top: -.15em; position: relative; }
+
+/* 2026-12-15 Limor Dec26 round 1: "Start designing" on its own at the lower middle, never glued to the card */
+.dec26 .intro-line > .intro-btn.intro-btn-free { position: absolute; left: 50%; translate: -50% 0; margin: 0; opacity: 0; transition: opacity .35s ease .55s; pointer-events: none; }
+.dec26 .intro-line.on > .intro-btn.intro-btn-free { opacity: 1; }
+.dec26 .intro-line.off > .intro-btn.intro-btn-free { opacity: 0; transition: opacity .3s ease; }
+.dec26 .intro-line .intro-bubble.intro-sticker { transform-origin: 50% 0; }
+/* 2026-12-15 Limor Dec26 round 1: nothing glued to an edge: the instruction pill gets air above it */
+.dec26 .topbar { padding-top: max(18px, env(safe-area-inset-top)); }
