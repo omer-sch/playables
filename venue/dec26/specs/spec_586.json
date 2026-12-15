@@ -17,10 +17,28 @@
  ],
  "labels": {
   "Wall": "Wall",
-  "Wood": "Shelves",
+  "Wood": "Cabinets",
   "TableCloth": "Tablecloth",
-  "CandleMat03": "Candle rings",
-  "CandleMat01": "Candle centers",
-  "CandleMat02": "Candle accents"
+  "CandleMat03": "Holder rings",
+  "CandleMat01": "Holder columns",
+  "CandleMat02": "Holder bases"
+ },
+ "hot": {
+  "CandleMat01": [
+   33,
+   52
+  ],
+  "CandleMat02": [
+   30,
+   74
+  ],
+  "CandleMat03": [
+   68,
+   61
+  ],
+  "TableCloth": [
+   12,
+   84
+  ]
  }
 }

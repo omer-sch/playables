@@ -112,4 +112,8 @@
 .re-bgwrap .re-bgclone { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
 .choosing .hot-wrap.hot-under-tray { opacity: 0 !important; transition: opacity .15s ease; }
 .intro-sticker.intro-wide .intro-btn { font-size: clamp(15px, calc(var(--ss) * .05), 38px); }
-.intro-line.intro-low:not(.in-band) .intro-bubble.intro-sticker { top: auto; bottom: max(4%, 12px); }
+.intro-line.intro-low:not(.in-band) .intro-bubble.intro-sticker { top: auto; bottom: max(5%, 18px); }
+
+/* 2026-12-15 Dec26 round-2 critics */
+.dec26 .choosing .tap-chip.chip-off { opacity: 0 !important; }
+@media (max-aspect-ratio: 3/4) { .dec26 .intro-line.intro-narrow:not(.in-band) .intro-bubble.intro-sticker { width: 78%; max-width: 78%; } }

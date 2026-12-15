@@ -25,5 +25,11 @@
   "Biscuit3": "Cookies",
   "Cake2": "Cake",
   "DecorTable03": "Decor"
+ },
+ "hot": {
+  "Marble": [
+   12,
+   72
+  ]
  }
 }

@@ -25,5 +25,11 @@
   "Garland2": "Garland",
   "Mirror": "Mirror",
   "Lantern": "Lanterns"
+ },
+ "hot": {
+  "Floor": [
+   72,
+   90
+  ]
  }
 }

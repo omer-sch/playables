@@ -25,5 +25,15 @@
   "Flower03": "Front flowers",
   "Glass": "Glasses",
   "Candle": "Candle"
+ },
+ "hot": {
+  "Wood": [
+   9,
+   77
+  ],
+  "Candle": [
+   75,
+   74
+  ]
  }
 }

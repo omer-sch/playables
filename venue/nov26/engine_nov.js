@@ -148,7 +148,8 @@
     }
     if (C.mode === 'layers') {
       var minX = (-sceneLeft + 26) / side * 100, maxX = (w - sceneLeft - 26) / side * 100;
-      C.slots.forEach(function (sl) { if (sl._hot) sl._hot.style.left = Math.max(minX, Math.min(maxX, sl.hot[0])) + '%'; });
+      var landH = C.dec26 && C.hotLand && w > h;
+      C.slots.forEach(function (sl) { if (!sl._hot) return; var hp = (landH && C.hotLand[sl.id]) || sl.hot; sl._hot.style.left = Math.max(minX, Math.min(maxX, hp[0])) + '%'; if (C.dec26) sl._hot.style.top = hp[1] + '%'; });
     }
     C.slots.forEach(function (s) { if (s._img) applySize(s, s._img); });
   }
@@ -235,6 +236,7 @@
     var cs = [].slice.call(tray.querySelectorAll('.tray-grid > *')).map(function (e) { return e.getBoundingClientRect(); });
     if (!cs.length) return;
     var t = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 }; cs.forEach(function (r) { t.l = Math.min(t.l, r.left); t.t = Math.min(t.t, r.top); t.r = Math.max(t.r, r.right); t.b = Math.max(t.b, r.bottom); });
+    if (C.dec26 && guideChip) { var g = guideChip.getBoundingClientRect(); var gh = g.right > t.l - 6 && g.left < t.r + 6 && g.bottom > t.t - 8 && g.top < t.b + 6; guideChip.classList.toggle('chip-off', gh || !activeSlot || guideChip.textContent !== activeSlot.label); }
     [].slice.call(document.querySelectorAll('.hot-wrap')).forEach(function (w) { var r = w.getBoundingClientRect(); var hit = r.right > t.l - 6 && r.left < t.r + 6 && r.bottom > t.t - 8 && r.top < t.b + 6; w.classList.toggle('hot-under-tray', hit); });
   }
   function closeTray() {
@@ -356,6 +358,7 @@
   }
 
   function onPick(slot, opt, card) {
+    if (C.dec26) hideHandOnly();
     if (busy) return;
     var repick = !!slot.done;
     busy = true;
@@ -557,8 +560,8 @@
       var cw = guideChip.offsetWidth || 0;
       var x = next.hot[0] / 100 * sceneR.width;
       /* layers mode: the scene clips its overflow, so the pill must stay inside the ROOM (desktop bands cut it otherwise) */
-      var minX = (C.mode === 'layers' ? 0 : (rootR.left - sceneR.left)) + cw / 2 + 8;
-      var maxX = (C.mode === 'layers' ? sceneR.width : (rootR.right - sceneR.left)) - cw / 2 - 8;
+      var minX = (C.mode === 'layers' ? 0 : (rootR.left - sceneR.left)) + cw / 2 + (C.dec26 ? 16 : 8);
+      var maxX = (C.mode === 'layers' ? sceneR.width : (rootR.right - sceneR.left)) - cw / 2 - (C.dec26 ? 16 : 8);
       x = Math.max(minX, Math.min(maxX, x));
       guideChip.style.left = Math.round(x) + 'px';
     };
@@ -601,7 +604,7 @@
   var introEl = null;
   function buildIntro() {
     var I = C.intro, av = I.avatar && A.ui.avatar;
-    introEl = el('div', 'intro' + (av ? ' intro-av' : ' intro-line') + (I.low ? ' intro-low' : ''), root);
+    introEl = el('div', 'intro' + (av ? ' intro-av' : ' intro-line') + (I.low ? ' intro-low' : '') + (I.narrow ? ' intro-narrow' : ''), root);
     if (av) {
       var im = el('img', 'intro-img', introEl); im.src = A.ui.avatar; im.draggable = false; im.alt = '';
       /* stand on the side that hides fewer + markers (avatar ~ 36% x 52% of the room, bubble above her) */
@@ -782,7 +785,7 @@
     for (var fitN = 0; fitN < 8; fitN++) {
       var top = 1e9, bot = -1e9, lef = 1e9, rig = -1e9;
       [].slice.call(rateEl.querySelectorAll('.re-logo, .re-card, .re-pill, .re-av, .re-bubble, .re-cta .cta-image')).forEach(function (e) { if (getComputedStyle(e).display === 'none') return; var r = e.getBoundingClientRect(); top = Math.min(top, r.top - rr.top); bot = Math.max(bot, r.bottom - rr.top); lef = Math.min(lef, r.left - rr.left); rig = Math.max(rig, r.right - rr.left); });
-      var over = Math.max(0, 16 - top) + Math.max(0, bot - H + 10) + Math.max(0, 6 - lef) + Math.max(0, rig - W + 6);
+      var over = Math.max(0, (C.dec26 ? 30 : 16) - top) + Math.max(0, bot - H + (C.dec26 ? 34 : 10)) + Math.max(0, 6 - lef) + Math.max(0, rig - W + 6);
       if (over < 2) break;
       c *= Math.max(0.8, 1 - over / Math.max(H, W) * 1.3); rateEl.style.setProperty('--c', Math.round(c) + 'px');
     }
@@ -1312,6 +1315,7 @@
       setTimeout(function () { if (pv.parentNode) pv.parentNode.removeChild(pv); }, (C.previewMs || 1000) + 900);
     }
     buildHotspots();
+    if (C.dec26) { document.documentElement.classList.add('dec26'); layout(); setTimeout(function () { C.slots.forEach(function (sl) { (sl.options || []).forEach(function (o) { var im = new Image(); im.src = A.thumbs[o.thumb] || A.items[o.img]; if (im.decode) im.decode().catch(function () {}); }); }); }, 1200); }
     if (C.intro) buildIntro();
     if (C.vote && (C.vote.contestAtBoot || (innerHeight > innerWidth && (innerHeight - innerWidth) / 2 < 115))) setTimeout(showContest, 60);
     QA.beats.roomShown = Date.now();

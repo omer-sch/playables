@@ -4,7 +4,8 @@
   "line": "This cat print is my favorite! Can you style a cozy space around it?",
   "avatar": false,
   "sticker": true,
-  "low": true
+  "low": true,
+  "narrow": true
  },
  "introMs": 0,
  "handEarly": 900,
@@ -39,5 +40,6 @@
   "sparkle": "/home/claude/dec26/nov_assets/3422_sparkle.mp3"
  },
  "stickerRatio": 0.5,
- "endBgFinal": true
+ "endBgFinal": true,
+ "dec26": true
 }
