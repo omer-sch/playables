@@ -2886,7 +2886,7 @@ body.has-hero .tap-chip, body.has-hero .hand { opacity: 0 !important; }
     var pr = R(p), hit = circles(null).some(function (c) { return ov(pr, c) > 0; });
     if (!hit || side < 104) return;
     p.classList.add('v37-side');
-    p.style.width = Math.round(side - 28) + 'px'; p.style.left = '14px';
+    p.style.width = Math.round(side - 28) + 'px'; p.style.setProperty('left', '14px', 'important');
     p.style.top = Math.round((logo ? R(logo).bottom - rr.top : 50) + 14) + 'px';
   }
   function clipBox(e) { var b = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }; for (var p = e.parentElement; p && p !== document.body; p = p.parentElement) { var cs = getComputedStyle(p); if (cs.overflow !== 'visible' || cs.overflowX !== 'visible') { var r = R(p); b = { left: Math.max(b.left, r.left), top: Math.max(b.top, r.top), right: Math.min(b.right, r.right), bottom: Math.min(b.bottom, r.bottom) }; } } return b; }

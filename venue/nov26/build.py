@@ -58,7 +58,7 @@ if E.get('dec26'):
     h = h.replace(_fc_old, _fc_new).replace(_fc_old2, _fc_new2)
     _fp_old = "p.style.width = Math.round(side - 20) + 'px';\n    p.style.top = Math.round((logo ? R(logo).bottom - rr.top : 50) + 10) + 'px';"
     assert h.count(_fp_old) == 1, 'fitPill patch target moved'
-    h = h.replace(_fp_old, "p.style.width = Math.round(side - 28) + 'px'; p.style.left = '14px';\n    p.style.top = Math.round((logo ? R(logo).bottom - rr.top : 50) + 14) + 'px';")
+    h = h.replace(_fp_old, "p.style.width = Math.round(side - 28) + 'px'; p.style.setProperty('left', '14px', 'important');\n    p.style.top = Math.round((logo ? R(logo).bottom - rr.top : 50) + 14) + 'px';")
 h = h.replace('</head>', '<style>' + css + '</style></head>', 1)
 h = re.sub(r"<title>[^<]*</title>", f"<title>{E['name']}</title>", h, count=1)
 open(out_p, 'w', encoding='utf-8').write(h)
